@@ -1,0 +1,13 @@
+{
+  "name": "tro-ly-giang-duong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trợ lý giảng đường: ghi bài giảng, gom ảnh và tài liệu, làm bài cùng AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

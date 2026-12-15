@@ -1,0 +1,7 @@
+node_modules/
+cau-hinh.json
+*.tam
+kiem-thu/tam/
+kiem-thu/tam-ui/
+nhat-ky.log
+khoa.env

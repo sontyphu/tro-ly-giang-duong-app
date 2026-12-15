@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý giảng đường</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Màn hình đầu ===== -->
+<main id="man-dau" class="man-dau" hidden>
+  <header class="dau-trang">
+    <div>
+      <p class="dau-phu">Ghi âm, tổng hợp và ứng dụng bài giảng ngay tại lớp</p>
+      <h1>Trợ lý giảng đường</h1>
+    </div>
+    <div class="hang-nut-dau"><button id="nut-cai-dat" class="nut kinh">Cài đặt</button><button id="nut-tat-app" class="nut kinh">Tắt ứng dụng</button></div>
+  </header>
+
+  <section class="the">
+    <h2>Buổi học mới</h2>
+    <form id="form-buoi-moi" class="form-buoi">
+      <label>Khoá học
+        <input id="o-khoa" list="ds-khoa" required placeholder="Ví dụ: Marketing doanh nghiệp" autocomplete="off">
+        <datalist id="ds-khoa"></datalist>
+      </label>
+      <label>Tên buổi học
+        <input id="o-ten-buoi" required placeholder="Ví dụ: Buổi 3 - Định vị thương hiệu" autocomplete="off">
+      </label>
+      <button class="nut chinh" type="submit">Tạo buổi học</button>
+    </form>
+  </section>
+
+  <section class="the">
+    <h2>Danh sách buổi học</h2>
+    <div id="ds-buoi"><p class="mo">Đang tải...</p></div>
+    <div id="buoi-da-xoa" class="buoi-da-xoa"></div>
+    <input id="chon-bia" type="file" accept="image/*" hidden>
+  </section>
+
+  <p class="chan">Thư mục lưu trữ: <span id="noi-luu"></span></p>
+</main>
+
+<!-- ===== Màn hình buổi học ===== -->
+<main id="man-buoi" class="man-buoi" hidden>
+  <header class="thanh">
+    <div class="thanh-trai">
+      <button id="nut-ve" class="nut toi" title="Về trang chủ">&larr;</button>
+      <span id="den-ghi" class="den"></span>
+      <span id="dong-ho">00:00:00</span>
+      <span id="ten-buoi" class="ten-buoi"></span>
+    </div>
+    <div class="thanh-phai">
+      <span id="bao-mang" class="bao" hidden>Mất kết nối mạng. Ghi âm vẫn tiếp tục, văn bản sẽ được xử lý khi có mạng</span>
+      <button id="nut-dien-thoai" class="nut toi">Kết nối điện thoại</button>
+      <button id="nut-ngat" class="nut do ngat" title="Lưu đoạn hiện tại để sử dụng ngay và tiếp tục ghi sang đoạn mới" hidden>Chuyển đoạn</button>
+      <button id="nut-ghi" class="nut do">Bắt đầu ghi âm</button>
+      <button id="nut-ket-thuc" class="nut toi">Kết thúc buổi học</button>
+    </div>
+  </header>
+
+  <div class="ba-cot">
+    <!-- Khu 1 -->
+    <section class="cot cot1" id="vung-tha">
+      <div class="cot-dau">
+        <h2>1. Nội dung buổi học</h2>
+      </div>
+      <div class="tom-doan"><span id="so-doan"></span><span id="bao-tu-ngat"></span><button id="nut-chon-doan" class="nut phu nho" type="button" title="Chọn nhiều đoạn để di chuyển hoặc xoá" hidden>Chọn</button></div>
+      <div id="thanh-chon" class="thanh-chon" hidden><b id="so-chon"></b><button id="nut-chon-het" class="nut phu nho" type="button">Chọn tất cả</button><button id="nut-chuyen-chon" class="nut chinh nho" type="button">Di chuyển</button><button id="nut-xoa-chon" class="nut phu nho" type="button">Xoá</button><button id="nut-thoi-chon" class="nut phu nho" type="button">Huỷ</button></div>
+      <div id="dong-thoi-gian" class="dong-thoi-gian"></div>
+      <form id="form-ghi-chu" class="o-soan">
+        <div id="cho-gui" class="cho-gui" hidden></div>
+        <textarea id="o-ghi-chu" rows="1" placeholder="Nhập ghi chú, dán hoặc kéo thả tệp"></textarea>
+        <div class="hang-gui">
+          <label class="nut-them" data-ic="kep" title="Đính kèm tệp" aria-label="Đính kèm tệp"><input id="chon-tep" type="file" multiple hidden></label>
+          <span class="mo nho goi-y">Shift + Enter để xuống dòng</span>
+          <button id="nut-gui-ghi-chu" class="nut-gui-tin" type="submit" title="Gửi" aria-label="Gửi"></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Khu 2 -->
+    <section class="cot cot2" id="cot-chat">
+      <div class="cot-dau"><h2>2. Trợ lý AI</h2><div class="nut-chat"><button id="nut-lich-su" class="nut phu nho" type="button">Lịch sử</button><button id="nut-cuoc-moi" class="nut phu nho" type="button">Trò chuyện mới</button></div></div>
+      <p id="ten-chat" class="mo nho ten-chat"></p>
+      <div id="tin-chat" class="tin-chat"></div>
+      <form id="form-chat" class="o-soan o-chat">
+        <div id="bang-skill" class="bang-skill" hidden></div>
+        <div id="skill-chon" class="skill-chon" hidden></div>
+        <div id="tep-chat" class="cho-gui" hidden></div>
+        <textarea id="o-tin" rows="1" placeholder="Nhập tin nhắn, gõ / để chọn skill"></textarea>
+        <div class="hang-gui">
+          <label class="nut-them" data-ic="kep" title="Đính kèm tệp" aria-label="Đính kèm tệp"><input id="chon-tep-chat" type="file" multiple hidden></label>
+          <button id="nut-skill" class="nut-chon nut-skill" type="button" title="Chọn skill">/ Skill</button>
+          <button id="nut-nao" class="nut-chon" type="button"></button>
+          <button id="nut-model" class="nut-chon" type="button"></button>
+          <button id="nut-gui-tin" class="nut-gui-tin" type="submit"></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Khu 3 -->
+    <section class="cot cot3">
+      <div class="cot-dau"><h2>3. Kết quả</h2></div>
+      <div id="ds-kq" class="ds-kq"></div>
+      <div id="mo-kq" class="mo-kq" hidden>
+        <div class="dau-kq"><button id="nut-ve-kq" class="nut phu nho" type="button">&larr; Tất cả</button><b id="ten-kq"></b></div>
+        <div id="nut-kq" class="hang-nut">
+          <button id="nut-word" class="nut phu nho" type="button">Tải Word</button>
+          <button id="nut-chep-kq" class="nut phu nho" type="button">Sao chép</button>
+          <button id="nut-sua-kq" class="nut phu nho" type="button">Chỉnh sửa</button>
+          <button id="nut-xoa-kq" class="nut phu nho" type="button">Xoá</button>
+        </div>
+        <div id="than-kq" class="md"></div>
+        <textarea id="sua-kq" class="o-sua" aria-label="Sửa kết quả" hidden></textarea>
+        <textarea id="o-y-tuong" class="o-sua y-tuong" aria-label="Ý tưởng của tôi" hidden></textarea>
+        <span id="bao-luu-y-tuong" class="mo nho"></span>
+      </div>
+      <button id="nut-mo-thu-muc" class="nut phu nho mo-thu-muc">Mở thư mục buổi học</button>
+    </section>
+  </div>
+</main>
+
+<!-- ===== Hộp cài đặt ===== -->
+<dialog id="hop-cai-dat" class="hop hop-rong hop-cd">
+  <h2>Cài đặt</h2>
+  <p id="tom-cd" class="tom-cd"></p>
+  <section class="muc-cd" data-muc="noiLuu">
+    <h3>1. Thư mục lưu trữ <span class="tt-cd"></span></h3>
+    <p class="nho mo">Ghi âm, lời giảng, ảnh và kết quả đều nằm ở đây, trên máy của bạn.</p>
+    <div class="hang-cd"><input id="o-noi-luu" aria-label="Thư mục lưu trữ"><button id="nut-chon-noi-luu" class="nut phu nho" type="button">Chọn</button></div>
+  </section>
+  <section class="muc-cd" data-muc="claude">
+    <h3>2. Kết nối Claude <span class="tt-cd"></span></h3>
+    <p class="nho mo">App dùng Claude Code trên máy này với tài khoản Claude của bạn, cần gói trả phí.</p>
+    <div class="hang-cd"><button id="nut-dang-nhap" class="nut chinh nho" type="button" hidden>Đăng nhập Claude</button><a id="nut-cai-claude" class="nut phu nho" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener" hidden>Cách cài Claude Code</a><button id="nut-thu-claude" class="nut phu nho" type="button">Thử kết nối</button></div>
+  </section>
+  <section class="muc-cd" data-muc="khoa">
+    <h3>3. Khoá ElevenLabs <span class="tt-cd"></span></h3>
+    <p class="nho mo">Dùng để chuyển ghi âm thành chữ, tính phí vào tài khoản ElevenLabs của bạn. <a href="https://elevenlabs.io/app/developers/api-keys" target="_blank" rel="noopener">Mở trang lấy khoá</a>, tạo khoá có quyền Speech to Text rồi dán vào đây. Khoá chỉ nằm trên máy này.</p>
+    <div class="hang-cd"><input id="o-khoa-nghe" type="password" autocomplete="off" spellcheck="false" placeholder="Dán khoá mới" aria-label="Khoá ElevenLabs"><button id="nut-luu-khoa" class="nut chinh nho" type="button">Thử và lưu</button></div>
+  </section>
+  <section class="muc-cd" data-muc="hoSo">
+    <h3>4. Hồ sơ của bạn <span class="tt-cd"></span></h3>
+    <p class="nho mo">Bạn làm nghề gì, bán gì, khách là ai, đang muốn giải quyết việc gì. AI đọc phần này để áp dụng bài học vào đúng việc của bạn.</p>
+    <textarea id="o-ho-so" rows="5" aria-label="Hồ sơ của bạn" placeholder="Ví dụ: Tôi là chủ một spa ở Đà Nẵng, 6 nhân viên. Khách chủ yếu là nữ 30 tới 45 tuổi. Tôi đang muốn tăng khách quay lại."></textarea>
+  </section>
+  <section class="muc-cd" data-muc="boNao">
+    <h3>5. Bộ não thứ hai <span class="tt-cd"></span></h3>
+    <p class="nho mo">Chỉ dành cho người đã có thư mục ghi chú riêng, ví dụ Obsidian. Chưa có thì bỏ qua.</p>
+    <div class="hang-cd"><button id="nut-chon-bo-nao" class="nut phu nho" type="button">Chọn thư mục</button><button id="nut-bo-nao" class="nut phu nho" type="button" hidden>Không dùng nữa</button></div>
+  </section>
+  <section class="muc-cd" data-muc="ffmpeg">
+    <h3>6. Phần mềm xử lý âm thanh (ffmpeg) <span class="tt-cd"></span></h3>
+    <p class="nho mo">Giúp tua bản ghi âm và nhận ra giọng diễn giả. Miễn phí.</p>
+    <p id="nut-cai-ffmpeg" class="nho" hidden>Nhờ Claude Code: "Cài ffmpeg bằng winget cho tôi", rồi tắt mở lại app.</p>
+  </section>
+  <label class="dong-cd">Tự động chuyển đoạn sau (phút, nhập 0 để tắt)
+    <input id="o-tu-ngat" type="number" min="0" max="120">
+  </label>
+  <div class="hang-nut">
+    <button id="nut-luu-cai-dat" class="nut chinh" type="button">Lưu và đóng</button>
+    <button class="nut phu" type="button" onclick="this.closest('dialog').close()">Đóng</button>
+  </div>
+</dialog>
+
+<!-- ===== Bảng chọn và hộp chọn thư mục của ô chat ===== -->
+<div id="bang-chon" class="bang-chon" hidden></div>
+<dialog id="hop-thu-muc" class="hop">
+  <h2>Chọn thư mục</h2>
+  <p id="duong-thu-muc" class="mo nho duong-thu-muc"></p>
+  <div id="ds-thu-muc" class="ds-thu-muc"></div>
+  <div class="hang-nut">
+    <button id="nut-chon-thu-muc" class="nut chinh">Dùng thư mục này</button>
+    <button class="nut phu" onclick="this.closest('dialog').close()">Đóng</button>
+  </div>
+</dialog>
+
+<!-- ===== Hộp tạo, sửa skill ===== -->
+<dialog id="hop-skill" class="hop hop-rong">
+  <h2 id="tieu-de-skill">Tạo skill</h2>
+  <form id="form-skill">
+    <label>Tên skill
+      <input id="o-ten-skill" required maxlength="40" autocomplete="off" placeholder="Ví dụ: Bài đăng Facebook">
+    </label>
+    <label>Dùng để làm gì
+      <input id="o-mo-ta-skill" maxlength="120" autocomplete="off" placeholder="Ví dụ: Viết bài chia sẻ từ buổi học">
+    </label>
+    <label>Cách làm
+      <textarea id="o-cach-lam" required rows="11" placeholder="Viết như đang giao việc cho một người. Ví dụ: Chọn một ý hay nhất trong buổi học, viết thành bài đăng Facebook khoảng 200 từ. Mở đầu bằng một tình huống người đọc hay gặp, kết bằng một câu hỏi."></textarea>
+    </label>
+    <div class="hang-nut">
+      <button class="nut chinh" type="submit">Lưu skill</button>
+      <button class="nut phu" type="button" onclick="this.closest('dialog').close()">Đóng</button>
+      <button id="nut-xoa-skill" class="nut phu" type="button" hidden>Xoá skill</button>
+    </div>
+    <div id="skill-da-xoa"></div>
+  </form>
+</dialog>
+
+<!-- ===== Hộp người nói ===== -->
+<dialog id="hop-nguoi" class="hop">
+  <h2>Thông tin người nói</h2>
+  <form id="form-nguoi">
+    <label>Tên hiển thị
+      <input id="o-ten-nguoi" maxlength="60" autocomplete="off">
+    </label>
+    <div class="hang-nut">
+      <button class="nut chinh" type="submit">Lưu tên</button>
+      <button id="nut-la-dien-gia" class="nut phu" type="button">Đặt làm diễn giả</button>
+      <button class="nut phu" type="button" onclick="this.closest('dialog').close()">Đóng</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===== Hộp di chuyển đoạn ===== -->
+<dialog id="hop-chuyen" class="hop">
+  <h2 id="tieu-de-chuyen">Di chuyển</h2>
+  <p class="mo nho" style="margin:0 0 10px">Ghi âm, văn bản, ghi chú, ảnh và tài liệu trong đoạn được chuyển cùng.</p>
+  <form id="form-chuyen">
+    <div id="ds-buoi-den" class="ds-buoi-den"></div>
+    <div id="o-buoi-den-moi" hidden>
+      <label>Khoá học
+        <input id="o-khoa-den" list="ds-khoa-den" autocomplete="off" maxlength="80">
+        <datalist id="ds-khoa-den"></datalist>
+      </label>
+      <label>Tên buổi học
+        <input id="o-ten-den" autocomplete="off" maxlength="80">
+      </label>
+    </div>
+    <p class="mo nho" style="margin:0 0 12px">Các thẻ ở cột Kết quả không tự đổi theo. Chạy lại skill ở mỗi buổi để có bản mới.</p>
+    <div class="hang-nut">
+      <button id="nut-chuyen" class="nut chinh" type="submit">Di chuyển</button>
+      <button class="nut phu" type="button" onclick="this.closest('dialog').close()">Đóng</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="hop-chuyen-xong" class="hop">
+  <h2>Đã di chuyển</h2>
+  <p id="chu-chuyen-xong" style="margin:0 0 14px"></p>
+  <div class="hang-nut">
+    <button id="nut-mo-buoi-den" class="nut chinh" type="button">Mở buổi đó</button>
+    <button class="nut phu" type="button" onclick="this.closest('dialog').close()">Ở lại đây</button>
+  </div>
+</dialog>
+
+<!-- ===== Hộp điện thoại ===== -->
+<dialog id="hop-dien-thoai" class="hop">
+  <h2>Kết nối điện thoại</h2>
+  <p>Dùng camera điện thoại quét mã QR. Ảnh chụp được chuyển trực tiếp vào buổi học này.</p>
+  <div id="qr" class="qr"></div>
+  <p class="nho">Hoặc truy cập địa chỉ: <b id="lien-dt"></b></p>
+  <p class="nho mo">Điện thoại và máy tính cần dùng chung một mạng. Nếu Wi-Fi tại lớp không cho phép, hãy bật điểm truy cập cá nhân trên điện thoại và kết nối máy tính vào đó.</p>
+  <div class="hang-nut"><button class="nut phu" onclick="this.closest('dialog').close()">Đóng</button></div>
+</dialog>
+
+<div id="thong-bao" class="thong-bao" hidden></div>
+<script src="icon.js"></script>
+<script src="app.js"></script>
+<script src="thu-vien.js"></script>
+<script src="nguon.js"></script>
+<script src="tro-chuyen.js"></script>
+<script src="skill.js"></script>
+<script src="cai-dat.js"></script>
+<script src="ket-qua.js"></script>
+</body>
+</html>

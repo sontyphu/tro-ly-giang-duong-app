@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý giảng đường</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Trang này chỉ hiện khi máy vừa bật còn chậm; app sẵn sàng là tự chuyển vào. Mo-app.vbs mở trang này. -->
+<main class="man-dau">
+  <header class="dau-trang"><div>
+    <p class="dau-phu">Ghi âm, tổng hợp và ứng dụng bài giảng ngay tại lớp</p>
+    <h1>Trợ lý giảng đường</h1>
+  </div></header>
+  <p id="cho" class="mo">Đang vào danh sách buổi học...</p>
+</main>
+<script>
+  const cong = new URLSearchParams(location.search).get('cong') || '4321';
+  const dia = 'http://localhost:' + (/^\d+$/.test(cong) ? cong : '4321');
+  const batDau = Date.now();
+  (async function thu() {
+    try { await fetch(dia + '/api/cau-hinh', { mode: 'no-cors', cache: 'no-store' }); location.replace(dia); return; } catch {}
+    if (Date.now() - batDau > 90000) document.getElementById('cho').textContent = 'Chưa vào được app. Bấm đúp tệp Mo-app.bat trong thư mục app để thấy chữ báo lỗi.';
+    setTimeout(thu, 200);
+  })();
+</script>
+</body>
+</html>
