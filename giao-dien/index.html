@@ -141,18 +141,15 @@
     <p class="nho mo">Dùng để chuyển ghi âm thành chữ, tính phí vào tài khoản ElevenLabs của bạn. <a href="https://elevenlabs.io/app/developers/api-keys" target="_blank" rel="noopener">Mở trang lấy khoá</a>, tạo khoá có quyền Speech to Text rồi dán vào đây. Khoá chỉ nằm trên máy này.</p>
     <div class="hang-cd"><input id="o-khoa-nghe" type="password" autocomplete="off" spellcheck="false" placeholder="Dán khoá mới" aria-label="Khoá ElevenLabs"><button id="nut-luu-khoa" class="nut chinh nho" type="button">Thử và lưu</button></div>
   </section>
-  <section class="muc-cd" data-muc="hoSo">
-    <h3>4. Hồ sơ của bạn <span class="tt-cd"></span></h3>
-    <p class="nho mo">Bạn làm nghề gì, bán gì, khách là ai, đang muốn giải quyết việc gì. AI đọc phần này để áp dụng bài học vào đúng việc của bạn.</p>
-    <textarea id="o-ho-so" rows="5" aria-label="Hồ sơ của bạn" placeholder="Ví dụ: Tôi là chủ một spa ở Đà Nẵng, 6 nhân viên. Khách chủ yếu là nữ 30 tới 45 tuổi. Tôi đang muốn tăng khách quay lại."></textarea>
-  </section>
   <section class="muc-cd" data-muc="boNao">
-    <h3>5. Bộ não thứ hai <span class="tt-cd"></span></h3>
-    <p class="nho mo">Chỉ dành cho người đã có thư mục ghi chú riêng, ví dụ Obsidian. Chưa có thì bỏ qua.</p>
-    <div class="hang-cd"><button id="nut-chon-bo-nao" class="nut phu nho" type="button">Chọn thư mục</button><button id="nut-bo-nao" class="nut phu nho" type="button" hidden>Không dùng nữa</button></div>
+    <h3>4. Bộ não thứ hai <span class="tt-cd"></span></h3>
+    <p class="nho mo">Thư mục ghi chú về công việc của bạn. Claude đọc ở đây để áp dụng bài học vào đúng việc bạn đang làm.</p>
+    <div class="hang-cd"><button id="nut-chon-bo-nao" class="nut phu nho" type="button">Kết nối thư mục đang có</button><button id="nut-bo-nao" class="nut phu nho" type="button" hidden>Không dùng nữa</button></div>
+    <div id="nho-ai-nao" hidden><p class="nho mo">Chưa có, hoặc còn chỗ chưa điền? Claude Code hỏi bạn vài câu rồi làm giúp.</p>
+    <div class="hang-cd"><button id="nut-chep-nao" class="nut phu nho" type="button">Chép câu nhờ Claude</button></div></div>
   </section>
   <section class="muc-cd" data-muc="ffmpeg">
-    <h3>6. Phần mềm xử lý âm thanh (ffmpeg) <span class="tt-cd"></span></h3>
+    <h3>5. Phần mềm xử lý âm thanh (ffmpeg) <span class="tt-cd"></span></h3>
     <p class="nho mo">Giúp tua bản ghi âm và nhận ra giọng diễn giả. Miễn phí.</p>
     <p id="nut-cai-ffmpeg" class="nho" hidden>Nhờ Claude Code: "Cài ffmpeg bằng winget cho tôi", rồi tắt mở lại app.</p>
   </section>

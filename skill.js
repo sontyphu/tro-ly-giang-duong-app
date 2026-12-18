@@ -80,7 +80,7 @@ Không mở bộ não.`,
   },
   {
     id: 'ap-dung', ten: 'Áp dụng vào việc của tôi', moTa: 'Đối chiếu bài học với việc bạn đang làm',
-    loiNhac: `Đối chiếu bài học với việc người dùng đang làm thật. Có bộ não thì mở bộ não tìm các dự án, sản phẩm, vấn đề đang chạy có liên quan (xem hồ sơ và mục lục trước, rồi mở trang sát nhất); không có bộ não thì dựa vào hồ sơ người dùng. Chọn 2 đến 4 chỗ áp dụng có giá trị nhất, không liệt kê cho đủ. Điều lấy từ bộ não thì đúng như trang ghi.
+    loiNhac: `Đối chiếu bài học với việc người dùng đang làm thật. Có bộ não thì mở bộ não tìm các dự án, sản phẩm, vấn đề đang chạy có liên quan (xem luật, hồ sơ và mục lục trước, rồi mở trang sát nhất); không có bộ não thì dựa vào điều người dùng đã kể trong cuộc trò chuyện. Chọn 2 đến 4 chỗ áp dụng có giá trị nhất, không liệt kê cho đủ. Điều lấy từ bộ não thì đúng như trang ghi.
 
 # Áp dụng: <tên bài>
 ## <Tên việc đang chạy>
@@ -91,7 +91,7 @@ Không mở bộ não.`,
 ## Làm trước
 <Một việc nên làm trong 24 giờ, kèm lý do chọn nó.>
 
-Không có cả bộ não lẫn hồ sơ, hoặc không tìm thấy việc liên quan thì nói thẳng, rồi hỏi người dùng một câu để áp dụng được.`,
+Không có bộ não, hoặc không tìm thấy việc liên quan thì nói thẳng, rồi hỏi người dùng một câu để áp dụng được.`,
   },
   {
     id: 'viec-can-lam', ten: 'Việc cần làm', moTa: 'Danh sách việc tích được, có dấu hiệu xong',

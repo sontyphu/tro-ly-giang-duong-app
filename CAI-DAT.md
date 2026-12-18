@@ -96,20 +96,70 @@ node cai-dat.js noi-luu "D:\Tro-ly-giang-duong"
 
 **Kiểm:** `node cai-dat.js kiem` báo ĐẠT ở Nơi lưu và Claude, và `node cai-dat.js thu-claude` báo ĐẠT.
 
-## Bước 5. Viết hồ sơ của người dùng
+## Bước 5. Kết nối hoặc tạo bộ não thứ hai
 
-Hồ sơ giúp AI trong app áp dụng bài học vào đúng việc của họ. Hỏi lần lượt, mỗi lượt một câu, họ muốn bỏ qua câu nào cũng được:
-1. Bạn tên gì, muốn được xưng hô thế nào?
-2. Bạn làm nghề gì, công ty hay cửa hàng có quy mô ra sao?
-3. Bạn đang bán sản phẩm, dịch vụ gì, giá khoảng bao nhiêu?
-4. Khách hàng chính là ai?
-5. Việc bạn đang muốn giải quyết nhất trong 3 tháng tới là gì?
+Bộ não thứ hai là thư mục ghi chú về công việc của người dùng. Claude trong app đọc ở đó để áp dụng bài học vào đúng việc của họ. Bước này luôn làm; chỉ bỏ qua khi chính người dùng nói không muốn.
 
-Viết câu trả lời thành tệp `Hồ sơ của tôi.md` ngay trong nơi lưu đã chọn; đường dẫn đầy đủ nằm ở dòng cuối của `node cai-dat.js kiem` (chỉ hiện sau khi đã chọn nơi lưu). Dùng công cụ ghi tệp của bạn, đừng dùng `Set-Content` vì bản PowerShell cũ làm vỡ dấu tiếng Việt. Chỉ ghi điều người dùng nói, không thêm thắt. Đọc lại cho họ nghe và sửa nếu họ muốn.
+Chạy `node cai-dat.js kiem` trước. Mục Bộ não thứ hai báo "Còn chỗ chưa điền" là lần trước làm dở: đọc các tệp được nêu, chỉ hỏi những câu còn thiếu rồi điền tiếp, không tạo lại.
 
-Sau đó hỏi: "Bạn có thư mục ghi chú riêng, ví dụ Obsidian, muốn AI đọc khi trả lời không? Không có thì bỏ qua." Có thì lát nữa chọn thư mục đó ở mục Bộ não thứ hai trong màn hình Cài đặt.
+Chưa có bộ não thì hỏi: "Thông tin công việc của bạn đang nằm ở đâu?" và đưa ba lựa chọn:
+- Trong một thư mục ghi chú trên máy, ví dụ dùng Obsidian: làm **nhánh A**.
+- Chưa có, hoặc rải rác trong sổ tay, Zalo, Excel: làm **nhánh B**.
+- Trên mạng, ví dụ Google Drive, Notion: làm **nhánh C**.
 
-**Kiểm:** `node cai-dat.js kiem` báo ĐẠT ở Hồ sơ người dùng (hoặc người dùng đã chọn bỏ qua).
+Có cả thư mục trên máy lẫn dữ liệu trên mạng thì làm nhánh A, rồi ghi nơi trên mạng ở câu 7.
+
+### Nhánh A. Đã có thư mục trên máy
+
+Thư mục Google Drive hiện trong máy như một ổ đĩa cũng thuộc nhánh này. Họ không nhớ đường dẫn thì nhờ họ mở thư mục đó rồi chép dòng địa chỉ phía trên. Không tự lục tìm khắp máy.
+
+```powershell
+node cai-dat.js bo-nao "D:\Ghi-chu-cua-toi"
+```
+
+- Lệnh báo có sẵn tệp luật: xong, không sửa gì trong bộ não của họ (trừ trường hợp làm dở nói ở đầu bước này).
+- Lệnh báo chưa có `AGENTS.md` hay `CLAUDE.md`: giải thích rằng thêm tệp này thì Claude biết họ là ai và tìm ghi chú đúng chỗ, chỉ thêm 2 tệp mới, không đụng tới ghi chú đang có. Hỏi họ có muốn thêm không.
+  - Đồng ý: chạy `node cai-dat.js tao-bo-nao` với **chính thư mục đó**. Xem tên các thư mục con cấp đầu, đọc danh sách cho họ nghe và hỏi mỗi thư mục chứa gì, đừng đoán; nhiều quá thì chỉ ghi các thư mục họ hay dùng. Rồi hỏi câu 1, 2, 5, 7. Hỏi thêm ghi chú nào nói về sản phẩm và khách hàng, ghi tên trang đó vào phần "Dữ liệu nằm ở đâu"; chưa có trang nào thì hỏi câu 3, 4 và ghi một dòng vào phần "Người dùng".
+  - Không đồng ý: giữ nguyên, vẫn dùng được.
+- Nối nhầm thư mục: chạy lại `bo-nao` với đường dẫn đúng. Claude chỉ đọc bộ não đang chọn; thư mục nối trước đó vẫn còn trong danh sách chọn của ô chat.
+
+### Nhánh B. Chưa có gì
+
+Đề xuất một chỗ rồi hỏi: `D:\Bo-nao-cua-toi` nếu máy có ổ D, không thì `$env:USERPROFILE\Bo-nao-cua-toi`. Không đặt trong nơi lưu buổi học hay thư mục app.
+
+```powershell
+node cai-dat.js tao-bo-nao "D:\Bo-nao-cua-toi"
+```
+
+Lệnh tạo sẵn `AGENTS.md` (bạn là ai, AI phải làm việc thế nào), `CLAUDE.md` (một dòng để Claude đọc `AGENTS.md`, giữ nguyên), `index.md` (mục lục), và các thư mục Công việc, Kiến thức, Con người. Sau đó hỏi đủ 7 câu bên dưới.
+
+### Nhánh C. Dữ liệu đang ở trên mạng
+
+Làm như nhánh B; câu trả lời vừa rồi chính là câu 7, không hỏi lại. Muốn Claude trong app mở được Google Drive hay Notion thì người dùng phải tự bật kết nối đó trong phần cài đặt của tài khoản Claude. Không tải hay chép dữ liệu của họ về khi họ chưa yêu cầu.
+
+### Bảy câu hỏi
+
+Mỗi lượt một câu, kèm ví dụ trả lời. Họ nói luôn ý của câu sau thì không hỏi lại câu đó. Cột "Hỏi thêm" chỉ dùng khi câu trả lời còn thiếu ý ấy.
+
+| Câu | Hỏi | Ví dụ trả lời | Hỏi thêm | Điền vào |
+| --- | --- | --- | --- | --- |
+| 1 | Bạn muốn AI gọi bạn thế nào? | Tôi là Hoa, gọi chị Hoa, xưng em | | `AGENTS.md` |
+| 2 | Bạn đang làm công việc gì? | Chủ một spa ở Đà Nẵng | Có bao nhiêu người cùng làm? | `AGENTS.md` |
+| 3 | Bạn đang bán gì? Không bán gì thì bạn phụ trách việc gì? | Gói chăm sóc da | Giá khoảng bao nhiêu? | `Công việc\Sản phẩm và khách hàng.md` |
+| 4 | Khách hàng chính, hoặc người bạn phục vụ, là ai? | Nữ 30 tới 45 tuổi ở gần spa | | `Công việc\Sản phẩm và khách hàng.md` |
+| 5 | Trong 3 tháng tới, bạn muốn giải quyết nhất việc gì? | Tăng khách quay lại | Có con số nào muốn đạt không? | `AGENTS.md` |
+| 6 | Tuần này bạn đang bận những việc gì? | Làm chương trình Tết, tuyển kỹ thuật viên | Việc nào đang vướng, vướng ở đâu? | `Công việc\Việc đang làm.md` |
+| 7 | Còn tài liệu công việc nào ở nơi khác không? | Bảng giá trên Google Drive | | `AGENTS.md` |
+
+Cách điền:
+- Thay **mọi** chỗ `[CHƯA ĐIỀN: ...]`, gồm cả trong hai trang Công việc. `CLAUDE.md`, `index.md` và phần "Cách làm việc" trong `AGENTS.md` giữ nguyên.
+- Phân biệt: họ nói là không có thì ghi "không có"; họ bỏ qua thì ghi "người dùng chưa cho biết".
+- Câu 1, 2, 5 quyết định Claude áp dụng bài học có sát hay không. Họ bỏ qua thì nói lý do này và mời trả lời lại một lần, vẫn không muốn thì thôi.
+- Chỉ ghi điều người dùng nói, không thêm thắt. Không ghi mật khẩu, khoá, số thẻ.
+- Dùng công cụ ghi tệp của bạn, đừng dùng `Set-Content` vì bản PowerShell cũ làm vỡ dấu tiếng Việt.
+- Điền xong, đọc lại cho họ nghe những gì đã ghi về họ, nhất là tên, giá và khách hàng, rồi sửa theo ý họ.
+
+**Kiểm:** `node cai-dat.js kiem` báo ĐẠT ở Bộ não thứ hai. Lúc này Khoá ElevenLabs còn báo THIẾU là bình thường, bước 6 mới dán khoá.
 
 ## Bước 6. Tạo biểu tượng, mở app, dán khoá
 
@@ -134,9 +184,9 @@ Hướng dẫn người dùng lấy và dán khoá ElevenLabs, từng việc m�
 2. Ở mục 3 bấm "Mở trang lấy khoá", đăng nhập hoặc tạo tài khoản ElevenLabs.
 3. Tạo khoá mới. Có phần chọn quyền thì bật **Speech to Text**. Chép khoá.
 4. Dán vào ô ở mục 3 **trong app**, không dán vào khung trò chuyện này. Bấm **Thử và lưu**. App gửi thử 1 giây âm thanh để biết chắc khoá dùng được.
-5. Có thư mục ghi chú thì chọn ở mục 5. Bấm **Lưu và đóng**.
+5. Bấm **Lưu và đóng**.
 
-**Kiểm:** gọi lại `http://localhost:4321/api/cai-dat`, các mục `noiLuu`, `claude`, `ffmpeg` có `ok` là `true`. Mục `khoa` cũng phải `true` nếu người dùng đã dán khoá. Họ chưa có khoá thì vẫn đi tiếp, nhưng nói rõ: ghi âm chưa ra chữ cho tới khi dán khoá, và bỏ qua phần chờ chữ ở bước 7.
+**Kiểm:** gọi lại `http://localhost:4321/api/cai-dat`, các mục `noiLuu`, `claude`, `ffmpeg`, `boNao` có `ok` là `true`. Mục `khoa` cũng phải `true` nếu người dùng đã dán khoá. Họ chưa có khoá thì vẫn đi tiếp, nhưng nói rõ: ghi âm chưa ra chữ cho tới khi dán khoá, và bỏ qua phần chờ chữ ở bước 7.
 
 ## Bước 7. Dùng thử 1 phút
 
@@ -145,8 +195,9 @@ Mời người dùng làm, bạn chỉ dẫn:
 2. Bấm **Bắt đầu ghi âm**, Chrome hỏi quyền dùng micro thì chọn Cho phép. Nói khoảng 20 giây về bất cứ chuyện gì. Sóng âm ở cột 1 nhấp nhô theo tiếng nói là micro đang thu; đứng yên thì xem dòng Micro ở bảng trục trặc.
 3. Bấm **Tạm dừng**. Chờ khoảng nửa phút, đoạn vừa nói hiện thành chữ ở cột 1.
 4. Ở ô trò chuyện giữa màn hình gõ "Tóm tắt giúp tôi đoạn vừa rồi", nhấn Enter.
+5. Gõ tiếp "Bạn biết gì về công việc của tôi?". Câu trả lời phải đúng với bộ não vừa nối; sai thì xem lại bước 5.
 
-**Kiểm:** người dùng xác nhận thấy chữ và thấy câu trả lời. Đạt thì báo xong, kèm ba điều: app mở bằng biểu tượng Trợ lý giảng đường ngoài màn hình; cách dùng nằm ở `huong-dan.md`; hỏi giảng viên trước khi ghi âm lớp học.
+**Kiểm:** người dùng xác nhận thấy chữ và thấy cả hai câu trả lời. Đạt thì báo xong, kèm ba điều: app mở bằng biểu tượng Trợ lý giảng đường ngoài màn hình; cách dùng nằm ở `huong-dan.md`; hỏi giảng viên trước khi ghi âm lớp học.
 
 ## Khi gặp trục trặc
 

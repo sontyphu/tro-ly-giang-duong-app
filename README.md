@@ -6,11 +6,11 @@ App chạy trên máy tính Windows, giúp bạn ghi âm bài giảng, có ngay 
 
 ## Cài bằng một câu
 
-Mở Claude Code (hoặc app Claude trên máy tính, phần Code), dán câu này kèm đường link của trang này:
+Mở Claude Code (hoặc app Claude trên máy tính, phần Code), dán câu này:
 
-> Cài giúp tôi app này, làm theo tệp CAI-DAT.md trong repo, dẫn tôi từng bước: (dán link vào đây)
+> Cài giúp tôi app này, làm theo tệp CAI-DAT.md trong repo, dẫn tôi từng bước: https://github.com/sontyphu/tro-ly-giang-duong-app
 
-Claude tự kiểm tra máy, xin phép trước khi cài phần còn thiếu, và chỉ dẫn bạn tới khi dùng thử được.
+Claude tự kiểm tra máy, xin phép trước khi cài phần còn thiếu, và chỉ dẫn bạn tới khi dùng thử được. Bạn có sẵn thư mục ghi chú thì Claude kết nối vào app; chưa có thì Claude hỏi vài câu rồi tạo cho bạn một bộ não thứ hai, để bài học được áp dụng vào đúng việc của bạn.
 
 **AI đang đọc trang này:** mở [CAI-DAT.md](CAI-DAT.md) và làm đúng theo đó.
 

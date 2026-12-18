@@ -501,7 +501,6 @@ them('GET', /^\/api\/cau-hinh$/, async () => ({ ...docCauHinh(), daCaiDat: caiDa
 const bao400 = async (viec) => { try { return await viec(); } catch (e) { throw loi(400, e.message); } };
 them('GET', /^\/api\/cai-dat$/, async () => caiDat.kiem());
 them('POST', /^\/api\/cai-dat\/khoa$/, async (req) => { const { khoa } = await docJson(req); return bao400(() => caiDat.luuKhoa(khoa)); });
-them('POST', /^\/api\/cai-dat\/ho-so$/, async (req) => { caiDat.luuHoSo((await docJson(req)).noiDung); return { ok: true }; });
 them('POST', /^\/api\/cai-dat\/dang-nhap$/, async () => bao400(async () => { await caiDat.moDangNhap(); return { ok: true }; }));
 them('POST', /^\/api\/cai-dat\/thu-claude$/, async () => caiDat.thuClaude());
 them('POST', /^\/api\/tat-app$/, async () => {

@@ -7,13 +7,13 @@ function veCaiDat(dienO = false) {
   const t = trangThaiCD; if (!t) return;
   for (const [m, x] of Object.entries(t)) {
     const o = hopCD.querySelector(`[data-muc="${m}"]`); if (!o) continue;
-    const phu = ['hoSo', 'boNao'].includes(m);
+    const phu = m === 'boNao';
     o.classList.toggle('dat', x.ok); o.classList.toggle('thieu', !x.ok && !phu);
     o.querySelector('.tt-cd').textContent = x.chu;
   }
   $('#nut-dang-nhap').hidden = !t.claude.chuaDangNhap; $('#nut-cai-claude').hidden = t.claude.ok || t.claude.chuaDangNhap;
-  $('#nut-cai-ffmpeg').hidden = t.ffmpeg.ok; $('#nut-bo-nao').hidden = !t.boNao.ok;
-  if (dienO) { $('#o-noi-luu').value = t.noiLuu.goiY; $('#o-tu-ngat').value = cauHinh.phutTuNgat; $('#o-ho-so').value = t.hoSo.noiDung; $('#o-khoa-nghe').value = ''; }
+  $('#nut-cai-ffmpeg').hidden = t.ffmpeg.ok; $('#nut-bo-nao').hidden = !t.boNao.duong; $('#nho-ai-nao').hidden = t.boNao.ok;
+  if (dienO) { $('#o-noi-luu').value = t.noiLuu.goiY; $('#o-tu-ngat').value = cauHinh.phutTuNgat; $('#o-khoa-nghe').value = ''; }
   const thieu = ['noiLuu', 'claude', 'khoa'].filter((m) => !t[m].ok).length;
   $('#tom-cd').textContent = thieu ? `Còn ${thieu} mục cần làm để dùng đủ chức năng. Mục nào xong sẽ có dấu tích xanh.` : 'Đã đủ. Bạn có thể bắt đầu ghi bài giảng.';
 }
@@ -45,11 +45,14 @@ $('#nut-thu-claude').addEventListener('click', (e) => bamCD(e.target, 'Đang th�
   const r = await api('/api/cai-dat/thu-claude', { method: 'POST', json: {} }); bao(r.chu, !r.ok, 8);
 }));
 $('#nut-chon-noi-luu').addEventListener('click', () => moHopThuMuc((d) => { $('#o-noi-luu').value = d; }, $('#o-noi-luu').value));
-$('#nut-chon-bo-nao').addEventListener('click', () => moHopThuMuc(async (d) => { await api('/api/chat/bo-nao', { method: 'POST', json: { duong: d, macDinh: true } }); await taiCaiDat(); }, trangThaiCD?.boNao.ok ? trangThaiCD.boNao.chu : ''));
+$('#nut-chon-bo-nao').addEventListener('click', () => moHopThuMuc(async (d) => { await api('/api/chat/bo-nao', { method: 'POST', json: { duong: d, macDinh: true } }); await taiCaiDat(); }, trangThaiCD?.boNao.duong || ''));
 $('#nut-bo-nao').addEventListener('click', async () => { try { await api('/api/chat/bo-nao', { method: 'POST', json: { duong: '', macDinh: true } }); await taiCaiDat(); } catch (er) { bao(er.message, true); } });
+$('#nut-chep-nao').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(`Mở thư mục ${trangThaiCD.boNao.thuMucApp}, làm theo Bước 5 trong tệp CAI-DAT.md: giúp tôi kết nối bộ não đang có, hoặc hỏi tôi từng câu rồi tạo bộ não mới.`); bao('Đã chép. Dán vào Claude Code để bắt đầu', false, 8); }
+  catch { bao('Trình duyệt không cho sao chép', true); }
+});
 $('#nut-luu-cai-dat').addEventListener('click', (e) => bamCD(e.target, 'Đang lưu...', async () => {
-  await luuNoiLuu(); // nơi lưu trước, vì hồ sơ nằm trong đó
-  if ($('#o-ho-so').value.trim() !== (trangThaiCD?.hoSo.noiDung || '')) await api('/api/cai-dat/ho-so', { method: 'POST', json: { noiDung: $('#o-ho-so').value } });
+  await luuNoiLuu();
   tuyChon = null; hopCD.close(); bao('Đã lưu cài đặt'); moManDau();
 }));
 $('#nut-cai-dat').addEventListener('click', moCaiDat);

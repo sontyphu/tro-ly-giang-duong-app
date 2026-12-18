@@ -11,7 +11,7 @@
 - **Buổi học mới**: gõ tên khoá học (lần sau chọn lại từ danh sách) và tên buổi, bấm Tạo buổi học.
 - **Danh sách buổi học**: bấm vào một buổi để mở lại.
 - **Tắt ứng dụng**: dừng app, mọi thứ đã lưu.
-- **Cài đặt**: nơi lưu, kết nối Claude, khoá ElevenLabs, hồ sơ của bạn, bộ não thứ hai, số phút tự chuyển đoạn. Mục nào được rồi có dấu tích xanh. Lần đầu mở app thì màn hình này tự hiện.
+- **Cài đặt**: nơi lưu, kết nối Claude, khoá ElevenLabs, bộ não thứ hai, số phút tự chuyển đoạn. Mục nào được rồi có dấu tích xanh. Lần đầu mở app thì màn hình này tự hiện.
 - **Danh sách buổi học**: mỗi buổi là một thẻ có ảnh bìa. Rê chuột vào thẻ thì hiện nút đổi ảnh bìa và nút xoá; kéo một ảnh thả vào thẻ cũng đổi được bìa. Chưa có ảnh thì app dùng bìa mặc định theo chủ đề trong tên buổi. Buổi đã xoá nằm ở "Buổi học đã xoá" cuối danh sách, bấm "Khôi phục" để lấy lại.
 
 ## Màn hình buổi học
@@ -29,7 +29,7 @@
 - **Skill**: cần loại tài liệu nào thì bấm thẻ đó (hoặc gõ `/` rồi chọn), nhấn Enter là chạy. Muốn dặn thêm thì gõ trước khi nhấn Enter, ví dụ chọn Recap rồi gõ "chỉ phần dòng tiền". Kết quả nằm trong ô trò chuyện; bấm "Lưu vào Kết quả" thì mới sang cột 3.
 - **Có sẵn 7 skill**: Recap · Tóm tắt bài học · Áp dụng vào việc của tôi · Việc cần làm · Giáo trình · Kịch bản video ngắn · Biên bản họp.
 - **Tạo skill riêng**: bấm "+ Tạo skill", đặt tên, viết cách làm như đang giao việc cho một người, Lưu. Sửa skill: gõ `/` rồi bấm "Sửa". Skill có sẵn sửa xong vẫn đưa "Về bản gốc" được.
-- **Bộ não** (góc dưới bên trái ô chat): thư mục ghi chú riêng để Claude đọc khi trả lời, chọn mặc định trong Cài đặt. Không có cũng dùng được, khi đó Claude dựa vào Hồ sơ của bạn. Mỗi cuộc trò chuyện gắn với một bộ não, đổi bộ não thì mở cuộc mới.
+- **Bộ não** (góc dưới bên trái ô chat): thư mục ghi chú riêng để Claude đọc khi trả lời, chọn mặc định trong Cài đặt. Chưa có thì vào Cài đặt, bấm "Chép câu nhờ Claude" rồi dán vào Claude Code: Claude hỏi vài câu và tạo giúp. Không dùng bộ não vẫn hỏi đáp về bài học được, nhưng phần áp dụng sẽ chung chung hơn. Mỗi cuộc trò chuyện gắn với một bộ não, đổi bộ não thì mở cuộc mới.
 - **Model và mức suy nghĩ** (góc dưới bên phải): đổi được giữa chừng. App tự dùng bản Claude Code mới nhất có trên máy; model nào mờ là máy chưa có bản đủ mới, mở app Claude để nó tự cập nhật.
 - **Dấu +**, dán hoặc kéo thả: gửi ảnh, tệp cho Claude. Tệp này không vào cột 1.
 - **Lịch sử** mở lại cuộc cũ; **Trò chuyện mới** bắt đầu cuộc khác. Nút vuông là Dừng.
@@ -48,7 +48,7 @@
 ## Dữ liệu nằm ở đâu
 Trong nơi lưu đã chọn ở Cài đặt: `<nơi lưu>\<khoá học>\<ngày tên buổi>\`
 - `ket-qua/`: mỗi thẻ là một tệp, mở được bằng Obsidian. `Ý tưởng và kế hoạch hành động.md`: trang bạn tự viết. Buổi học cũ còn `Bản ghi có cấu trúc.md`, `Trang bài tập.md`, vẫn hiện thành thẻ.
-- `<nơi lưu>\Hồ sơ của tôi.md`: hồ sơ của bạn, sửa trong Cài đặt hoặc mở tệp sửa đều được.
+- Bộ não thứ hai nằm ở thư mục riêng, ngoài nơi lưu. Tệp `AGENTS.md` trong đó ghi bạn là ai và AI phải làm việc thế nào; công việc thay đổi thì sửa ở đó.
 - `<nơi lưu>\skill.json`: các skill bạn tự tạo hoặc đã sửa.
 - `Dữ liệu thô.md`: toàn bộ lời giảng, ghi chú, ảnh, tài liệu theo giờ.
 - `ghi-am/`, `anh/`, `tai-lieu/`, `thung-rac/`.
